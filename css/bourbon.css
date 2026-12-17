@@ -1,0 +1,217 @@
+/* Chalet Bourbon (Lamastre) : habillage du gabarit du site livré de T'Nature (reset, tokens, style et scripts copiés tels quels).
+   Structure de T'Nature telle quelle (demande de Tom du 16/12/2026) ; cette feuille ne garde que les couleurs, le logo, l'en-tête et le pied,
+   plus les cases grises de ce qui manque, la note du hero et les avis « à venir ».
+   Trois couleurs (origines dans 01-Plan.md et _recherche/identite/choix.md) : le crème du pin clair du plafond (#FAF4EA, le fond),
+   le vert de l'ombre du jardin (#1F3A26, l'encre) et la framboise des fleurs devant le chalet (#C2305A, en petites touches).
+   Les nuances claires sont ces couleurs mêlées au blanc. Étoiles : doré #B8861B, seule exception permise.
+   Titres en Newsreader, texte en Work Sans (polices.css). Chargée en dernier. */
+
+:root{
+  --c-encre:#1F3A26;--c-encre-doux:color-mix(in srgb,#1F3A26 74%,#FFFFFF);--c-blanc:#FFFFFF;
+  --c-ivoire:#FAF4EA;--c-creme:color-mix(in srgb,#C2305A 8%,#FFFFFF);
+  --c-sable:color-mix(in srgb,#C2305A 6%,#FFFFFF);--c-peche:color-mix(in srgb,#C2305A 10%,#FFFFFF);
+  --c-abricot:color-mix(in srgb,#C2305A 22%,#FFFFFF);--c-terre:color-mix(in srgb,#1F3A26 30%,#FAF4EA);
+  --c-rose-poudre:color-mix(in srgb,#C2305A 12%,#FFFFFF);--c-rose:color-mix(in srgb,#C2305A 50%,#FFFFFF);
+  --c-corail:#C2305A;--c-framboise:color-mix(in srgb,#C2305A 80%,#000000);
+  --c-bois-rose:#C2305A;--c-bois-rose-sombre:color-mix(in srgb,#C2305A 70%,#000000);--c-bois-rose-fond:#C2305A;
+  --c-terre-texte:color-mix(in srgb,#1F3A26 82%,#FFFFFF);
+  --c-mauve:color-mix(in srgb,#C2305A 18%,#FFFFFF);--c-ocre:#C2305A;
+  --c-teinte:color-mix(in srgb,#C2305A 7%,#FFFFFF);
+  --etoile:#B8861B;
+  --bordure-douce:rgba(31,58,38,.14);
+  --degrade-logo:linear-gradient(100deg,#C2305A 0%,color-mix(in srgb,#C2305A 45%,#FFFFFF) 60%,#FAF4EA 100%);
+  --ombre-carte:0 8px 30px rgba(31,58,38,.08);--ombre-survol:0 16px 44px rgba(31,58,38,.15);--ombre-header:0 2px 18px rgba(31,58,38,.10);
+  --f-titre:'Newsreader',Georgia,serif;
+  --f-ui:'Work Sans','Helvetica Neue',Arial,sans-serif;
+  --f-corps:'Work Sans','Segoe UI',Helvetica,Arial,sans-serif;
+  --fs-h1:clamp(2.3rem,4.8vw,4.2rem);
+  --fs-h2:clamp(1.9rem,3.4vw,2.8rem);
+  --lh-titre:1.08;
+  --obt-title-font:'Newsreader',Georgia,serif;
+  --obt-accent:#C2305A;--obt-accent-text:#FFFFFF;--obt-bg:#FFFFFF;--obt-text:#1F3A26;--obt-line:rgba(31,58,38,.14);
+  --h-logo:40px;
+}
+h1,h2,.hero__titre,.modale__titre{font-weight:600;letter-spacing:-.015em}
+h3{font-weight:600}
+body{font-size:1.0625rem}
+.contenant{max-width:1320px}
+.ins{white-space:nowrap}
+.section--blanc{background:#FFFFFF}
+.section--blanc::before{display:none}
+h1,h2,h3,.chapo{text-wrap:balance}
+
+/* le logo : un toit de chalet et une feuille, puis le nom */
+.logo__image{width:auto;height:var(--h-logo,40px)}
+.pied__logo .logo__image{height:44px}
+
+/* l'écran d'entrée : le chalet sous le saule, le logo en haut dans le ciel */
+.loader{place-items:start center}
+.loader__voile{background:linear-gradient(180deg,rgba(31,58,38,.46) 0%,rgba(31,58,38,.18) 42%,rgba(31,58,38,.05) 70%);opacity:1}
+.loader__logo{margin-top:clamp(2.6rem,13vh,7.5rem)}
+.loader__logo::before{display:none}
+.loader__logo .logo__image{height:clamp(54px,8.5vw,92px);filter:drop-shadow(0 2px 14px rgba(31,58,38,.6))}
+
+/* l'en-tête : la barre a la largeur du texte, les liens au centre, le numéro en graisse normale et jamais souligné (O1), jamais cliquable (O11) */
+.entete__grille{max-width:1320px}
+.entete__tel,.entete__tel:hover,.entete__tel:focus,.entete__tel:focus-visible{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--f-ui);font-weight:400;font-size:.95rem;text-decoration:none;color:var(--c-encre);white-space:nowrap;cursor:default}
+.entete__tel span{font-weight:400;text-decoration:none}
+.entete__tel svg{width:17px;height:17px;color:var(--c-bois-rose-fond)}
+.entete[data-etat="transparent"] .entete__tel,.entete[data-etat="transparent"] .entete__tel svg{color:#fff}
+@media (max-width:1180px){.entete__tel span{display:none}.entete__tel{display:none}}
+.nav-mobile__tel{font-family:var(--f-ui);font-weight:400;margin:0 0 .8rem;color:var(--c-encre)}
+.nav-mobile{background:var(--c-blanc)}
+
+/* 1. le héros plein cadre du gabarit : seul le voile prend le vert du jardin */
+.hero__voile{background:linear-gradient(180deg,rgba(31,58,38,.50) 0%,rgba(31,58,38,.30) 40%,rgba(31,58,38,.62) 100%)}
+.hero__titre{text-shadow:0 2px 22px rgba(31,58,38,.5)}
+/* nos deux appels sont plus longs que ceux de T'Nature : sur téléphone ils passent sur deux lignes au lieu de déborder */
+@media (max-width:767px){.hero__ctas{flex-wrap:wrap}}
+
+/* les avis : aucun n'est inventé (Tom, 16/12/2026). Cinq étoiles grises de 17 px, une seule couleur, puis « Avis à venir » sur la même ligne */
+.avis-badge--a-venir .avis-badge__ligne{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;align-items:center}
+.avis-badge--a-venir .avis-badge__etoiles{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;gap:2px;color:color-mix(in srgb,#1F3A26 26%,#FFFFFF)}
+.avis-badge--a-venir .avis-badge__etoiles svg{width:17px;height:17px;flex:none;display:block}
+.avis-badge--a-venir .avis-badge__note{font-weight:600;letter-spacing:.05em;color:var(--c-encre-doux)}
+/* O2 : dans le héros, rien derrière l'avis ; la lisibilité vient du voile et d'une ombre légère */
+.avis-badge--clair.avis-badge--a-venir{background:none;padding:0;border:0;box-shadow:none;text-shadow:0 1px 10px rgba(31,58,38,.7)}
+.avis-badge--clair.avis-badge--a-venir .avis-badge__etoiles{color:rgba(255,255,255,.6)}
+.avis-badge--clair.avis-badge--a-venir .avis-badge__note{color:#FFFFFF}
+/* O5 : l'alignement des étoiles suit le texte : à gauche dans l'histoire, centré sous un titre centré */
+.histoire__texte .avis-badge--a-venir{align-items:flex-start}
+.section__entete--centre .avis-badge--a-venir{margin-top:var(--e-4,1rem)}
+
+/* la note réelle du hero (Holidu, 9,5 sur 10) : cinq étoiles dorées de 17 px, la note puis la source, sur une ligne, sans fond (O2, O3) */
+.avis-badge--note .avis-badge__ligne{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;align-items:center;gap:.55rem}
+.avis-badge--note .avis-badge__etoiles{display:inline-flex;flex-wrap:nowrap;white-space:nowrap;gap:2px;color:#B8861B}
+.avis-badge--note .avis-badge__etoiles svg{width:17px;height:17px;flex:none;display:block}
+.avis-badge--note .avis-badge__note{font-weight:600;letter-spacing:.02em}
+.avis-badge--note .avis-badge__source{font-weight:400;opacity:.92}
+.avis-badge--note .avis-badge__source::before{content:"·";margin-right:.55rem}
+.avis-badge--clair.avis-badge--note{background:none;padding:0;border:0;box-shadow:none;text-shadow:0 1px 10px rgba(31,58,38,.75);color:#FFFFFF}
+.avis-badge--clair.avis-badge--note .avis-badge__etoiles{color:#B8861B;filter:drop-shadow(0 1px 4px rgba(31,58,38,.6))}
+/* le gabarit cache la source du hero sur téléphone ; la note sans sa source ne prouve rien : on la garde (O3, une seule ligne) */
+.hero .avis-badge--note .avis-badge__source{display:inline}
+@media (max-width:420px){.avis-badge--note .avis-badge__ligne{gap:.4rem;font-size:.92rem}.avis-badge--note .avis-badge__source::before{margin-right:.4rem}}
+
+/* ce qui manque encore : une case grise, une icône et « Photo à venir » ou « Image à venir » (Tom, 16/12/2026) */
+.placeholder-img--a-venir{background-color:color-mix(in srgb,#1F3A26 9%,#FFFFFF);background-image:none;color:color-mix(in srgb,#1F3A26 60%,#FFFFFF)}
+.placeholder-img--a-venir::before{border-color:color-mix(in srgb,#1F3A26 22%,#FFFFFF);opacity:1}
+.placeholder-img--a-venir .placeholder-img__icone{color:inherit}
+.placeholder-img--a-venir .placeholder-img__icone svg{width:36px;height:36px}
+.placeholder-img--a-venir .placeholder-img__texte{font-weight:600;font-size:1rem;letter-spacing:.02em;color:inherit}
+.placeholder-img--a-venir .placeholder-img__meta{color:inherit}
+.encadre-equipe__portrait .placeholder-img--a-venir{padding:0}
+.encadre-equipe__portrait .placeholder-img--a-venir::before{inset:3px}
+.encadre-equipe__portrait .placeholder-img--a-venir .placeholder-img__icone svg{width:26px;height:26px}
+.carte-activite__fond--a-venir{display:block;background:color-mix(in srgb,#1F3A26 9%,#FFFFFF)}
+.carte-activite__a-venir{position:absolute;right:1.2rem;top:1.3rem;display:flex;align-items:center;gap:.45rem;font-family:var(--f-ui);font-weight:600;font-size:.9rem;color:color-mix(in srgb,#1F3A26 60%,#FFFFFF)}
+.carte-activite__a-venir svg{width:24px;height:24px}
+
+/* 3. les espaces rangés par logement (Tom, 17/12/2026 : « bien séparer les 2 logements »), comme L'Éhotilée : un groupe titré par logement,
+   une tuile par pièce ; puis « Compris dans le séjour » en deux cases (une par hébergement) puis la carte du quartier sur toute la largeur */
+.espaces__groupe{margin-top:clamp(2rem,4vw,3rem)}
+.espaces__entete{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem 1rem;margin-bottom:1rem;padding-left:.9rem;border-left:3px solid var(--c-bois-rose-fond)}
+.espaces__titre{font-family:var(--f-titre);font-weight:600;font-size:clamp(1.4rem,2.2vw,1.75rem);line-height:1.15;margin:0}
+.espaces__sous{margin:0;font-size:.95rem;color:var(--c-encre-doux)}
+.espaces__groupe .espaces__grille{margin-top:0}
+.carte-espace__titre{white-space:nowrap}
+@media (min-width:768px){
+  .espaces__groupe .espaces__grille{grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
+  .espaces__groupe .carte-espace{aspect-ratio:3/4}
+  .espaces__groupe .carte-espace__titre{font-size:clamp(1.05rem,1.5vw,1.25rem)}
+  .espaces__groupe .carte-espace__pied{padding:.85rem 1rem;gap:.5rem}
+  .espaces__groupe .carte-espace__loupe{width:32px;height:32px}
+}
+.espaces__bas{margin-top:clamp(2rem,4vw,3rem)}
+.espaces__bas-titre{grid-column:1/-1;margin:0 0 -.25rem}
+.espaces__bas-titre h3{margin:0}
+.espaces__bas .cb-carte{grid-column:1/-1;min-height:320px}
+@media (max-width:767px){
+  /* le gabarit ne laisse que le bouton sur téléphone ; avec deux cases il faut dire laquelle est laquelle */
+  .equipements-maison__titre{display:block}
+  .equipements-maison .equipements--pictos{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+  .equipements-maison .equipements--pictos li{font-size:.9rem}
+}
+
+/* la carte du quartier dans la case du gabarit : une image fixe, sans bouton ni lien d'itinéraire */
+.cb-carte{display:block;min-height:340px}
+.cb-carte__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.cb-carte__legende{position:absolute;left:12px;right:12px;bottom:36px;display:flex;align-items:center;gap:.7rem;margin:0;padding:.7rem .9rem;background:rgba(255,255,255,.95);border-radius:14px;box-shadow:var(--ombre-carte);font-size:.88rem;line-height:1.35;color:var(--c-encre-doux)}
+.cb-carte__legende b{display:block;font-family:var(--f-titre);font-weight:600;font-size:1.05rem;color:var(--c-encre)}
+.cb-carte__pastille{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c-bois-rose-fond);color:#FFFFFF}
+.cb-carte__pastille svg{width:21px;height:21px}
+.cb-carte__credit{position:absolute;left:0;right:0;bottom:0;margin:0;padding:.35rem .8rem;background:rgba(255,255,255,.88);font-size:.72rem;color:var(--c-encre-doux);text-align:right}
+.cb-carte__credit a{color:inherit}
+@media (max-width:560px){
+  .cb-carte__credit{font-size:.68rem;text-align:center;padding-inline:.4rem}
+  .cb-carte__legende{bottom:30px;left:8px;right:8px;padding:.6rem .7rem;font-size:.82rem}
+}
+
+/* 4. trois cartes (le Chalet, l'Annexe, les deux) : la grille du gabarit sur trois colonnes */
+/* la grille du gabarit a déjà trois colonnes ; le rail et la piste s'effacent au-dessus de 768 px (display: contents) */
+/* les trois cartes font la même hauteur : le pied (lien fléché) descend au bas de chaque carte */
+.chambres__grille--trois .chambres__cellule{display:flex}
+.chambres__grille--trois .carte-chambre{flex:1 1 auto;display:flex;flex-direction:column}
+.chambres__grille--trois .carte-chambre__corps{flex:1 1 auto;display:flex;flex-direction:column}
+.chambres__grille--trois .carte-chambre__pied{margin-top:auto}
+/* le gabarit réserve trois rangées de puces : dans une carte en colonne, les puces s'étiraient en ovales */
+.chambres__grille--trois .carte-chambre__puces{min-height:0;align-content:flex-start;align-items:flex-start}
+
+/* 6. activités : aucune photo libre, les trois tuiles sont grises (O8 sans objet) */
+.activites__grille .carte-activite__titre,.activites__grille .carte-activite__accroche{color:var(--c-encre)}
+.activites__grille .carte-activite__embleme{color:var(--c-bois-rose-fond)}
+.carte-activite:has(.carte-activite__fond--a-venir) .carte-activite__voile{background:linear-gradient(180deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 100%)}
+.carte-activite:has(.carte-activite__fond--a-venir) .lien-fleche{color:var(--c-encre)}
+
+/* 7. contact : O9, le numéro sur une ligne puis l'e-mail juste en dessous, en simple texte (O10, O11) */
+.contact__cartes--colonne{grid-template-columns:1fr}
+.carte-contact--tel .carte-contact__valeur{white-space:nowrap}
+.carte-contact--mail .carte-contact__valeur{overflow-wrap:anywhere}
+.carte-contact__valeur:hover{color:var(--texte)}
+
+/* 8. le pied de page : clair, jamais sombre */
+.pied{background:#FFFFFF;color:var(--c-encre);border-top:1px solid var(--bordure-douce)}
+.pied a{color:var(--c-encre)}
+.pied a:hover{color:var(--c-bois-rose-sombre)}
+.pied__baseline{color:var(--c-encre-doux)}
+.pied__titre{color:var(--c-bois-rose)}
+.pied__liste li{font-size:var(--fs-petit);color:var(--c-encre)}
+.pied__bas{border-top:1px solid var(--bordure-douce);color:var(--c-encre-doux)}
+
+/* les fiches en fenêtre et la visionneuse : la photo entière (contain), jamais recadrée, au plus 72 % de la hauteur d'écran */
+.modale--lightbox .carrousel__vue{display:flex;align-items:center;justify-content:center}
+.modale--lightbox .carrousel__vue .placeholder-img{margin-inline:auto;width:100%;max-height:72vh}
+.modale--lightbox .carrousel__vue img,.modale--lightbox .placeholder-img img{object-fit:contain !important;background:var(--c-encre);max-height:72vh}
+
+/* les pages à part (FAQ et mentions) */
+.page-faq .entete,.page-mentions .entete{position:sticky;background:var(--c-ivoire);box-shadow:var(--ombre-header)}
+.mentions{padding-top:clamp(2rem,6vw,4rem)}
+.mentions__texte{max-width:var(--largeur-texte)}
+.mentions__texte h1{font-family:var(--f-titre);font-weight:600;font-size:var(--fs-h2);margin-bottom:1rem}
+.mentions__texte h2{font-family:var(--f-titre);font-weight:600;font-size:1.4rem;margin:1.6rem 0 .5rem}
+.a-completer{background:var(--c-creme);border-left:4px solid var(--c-ocre);padding:.2rem .6rem;border-radius:4px}
+.faq-page{padding-top:clamp(2rem,6vw,4rem)}
+.faq-page .contenant{max-width:860px}
+.faq-page h1{font-family:var(--f-titre);font-weight:600;font-size:var(--fs-h2);margin:.4rem 0 1.4rem}
+.faq-page__retour{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--f-ui);font-weight:700;font-size:.95rem;text-decoration:none;color:var(--c-bois-rose)}
+.faq-page__retour svg{width:18px;height:18px;transform:rotate(180deg)}
+.faq-villa{max-width:860px;margin:0 auto}
+.faq-villa__q{background:var(--c-blanc);border:1px solid var(--bordure-douce);border-radius:var(--r-carte);margin-bottom:.75rem}
+.faq-villa__q summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.25rem}
+.faq-villa__q summary::-webkit-details-marker{display:none}
+.faq-villa__q summary h2{font-family:var(--f-titre);font-weight:600;font-size:clamp(1.05rem,1.8vw,1.25rem);margin:0}
+.faq-villa__pm{flex:none;width:34px;height:34px;border-radius:50%;background:var(--c-creme);color:var(--c-bois-rose);display:grid;place-items:center;font-size:1.4rem;line-height:1}
+.faq-villa__pm::before{content:"+"}
+.faq-villa__q[open] .faq-villa__pm::before{content:"\2212"}
+.faq-villa__q p{margin:0;padding:0 1.25rem 1.1rem;color:var(--c-encre-doux)}
+
+/* sur téléphone, la barre fixe du bas ne porte que « Réserver » (O11 : aucune barre d'appel) */
+.barre-appel{display:none}
+@media (max-width:767px){
+  .barre-appel.cb-barre{display:grid;grid-template-columns:1fr;position:fixed;z-index:90;left:12px;right:12px;bottom:10px;padding:6px;border-radius:999px;background:rgba(255,255,255,.97);box-shadow:0 10px 30px rgba(31,58,38,.26)}
+  .barre-appel.cb-barre a{display:flex;align-items:center;justify-content:center;padding:13px 10px;border-radius:999px;font-family:var(--f-ui);font-weight:700;font-size:1rem;text-decoration:none;color:#fff;background:var(--c-bois-rose-fond)}
+  .pied{padding-bottom:96px}
+}
+
+/* les paragraphes dévoilés de l'histoire gardent leur écart en grand écran aussi */
+.histoire__texte details.repli > p + p{margin-top:var(--e-4,1rem)}
